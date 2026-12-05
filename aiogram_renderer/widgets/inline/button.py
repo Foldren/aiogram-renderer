@@ -110,6 +110,7 @@ class Radio(Button):
     def __init__(self, text: str, data: str, group_name: str, active_str: str = "🔘", has_custom_handler: bool = False,
                  show_on: str = None):
         self.group_name = group_name
+        self.data = data
         self.active_str = active_str
         super().__init__(text=text, data=f"__radio__:{group_name}:{data}:{int(has_custom_handler)}", show_on=show_on)
 
@@ -119,7 +120,7 @@ class Radio(Button):
 
         assert self.group_name in data, ValueError("Нужно задать параметр data[group_name] и указать в нем "
                                                    "активное значение")
-        if data[self.group_name] != self.text:
+        if data[self.group_name] != self.data.split(":")[2]:
             text = self.text
         else:
             text = self.active_str + " " + self.text

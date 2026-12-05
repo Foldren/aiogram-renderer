@@ -62,18 +62,18 @@ async def switch_panel_page(callback: CallbackQuery, state: FSMContext, renderer
 @router.callback_query(F.data.endswith("0"), F.data.startswith("__radio__"))
 async def press_radio_btn(callback: CallbackQuery, state: FSMContext, renderer: Renderer):
     group_name = callback.data.split(":")[1]
-    btn_text = callback.data.split(":")[2]
+    btn_data = callback.data.split(":")[2]
 
     fsm_data = await state.get_data()
     w_state = await state.get_state()
 
     # Проверяем не равно ли значение уже текущему, если да отвечаем, выходим
-    if fsm_data["__windows__"][w_state][group_name] == btn_text:
+    if fsm_data["__windows__"][w_state][group_name] == btn_data:
         await callback.answer()
         return
 
     # Устанавливаем новую активную страницу в группе
-    fsm_data["__windows__"][w_state][group_name] = btn_text
+    fsm_data["__windows__"][w_state][group_name] = btn_data
     await state.set_data(fsm_data)
 
     await renderer.edit(window=w_state, event=callback)
